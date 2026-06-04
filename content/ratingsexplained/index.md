@@ -13,9 +13,9 @@ summary: "The site's trail rating system is meant to give hikers an idea of the 
     alt="The color of each leg of a route displays its relative difficulty"
     caption="The color of each leg of a route displays its relative difficulty" >}}When hiking in on an established, maintained hiking trail you expect to be able walk on trails that are fairly uniform, mostly unobstructed by deadfall and growth on the trail and even find the occasional navigational signage along the way.
 
-With the exception of the Waskahegan Trail, the trails in the Ministik provide none of these things. For that reason, someone new to the area should at least have some idea of what they're getting themselves into when deciding on an outing in the area. 
+With the exception of the Waskahegan Trail, the trails in the Ministik provide none of these things. For that reason, someone new to the area should at least have some idea of what they're getting themselves into when deciding on an outing. 
 
-That's where the trail rating system on this site comes in. It is meant to give you an indication of the combined navigational and physical effort you can expect when walking the trail. 
+The trail rating system is meant to give you an indication of the combined navigational and physical effort you can expect when walking the trail. 
 
 Each leg as been rated by the expected level of difficulty based on past experience hiking the trail and assigned a color to represent the usual trail conditions for that leg. Each level of difficulty has in turn been assigned a weighting from 1 to 2.5 to show the increased navigational and / or physical effort required to undertake the hike compared to other hikes on the site.
 
@@ -45,12 +45,10 @@ A hiking route's difficulty rating score is divided by the highest hike difficul
 		- >= .5 and <= .75 = Strenuous
 		- >.75 = Expedition
 		
-It's easy to see these descriptors are subjective: one person's "***Strenuous***" may be another person's "***Moderate***". But the descriptors are provided to give hikers at least some idea of what level of effort the hike will likely entail.
+It's easy to see these descriptors are **subjective**: one person's "***Strenuous***" may be another person's "***Moderate***". But the descriptors are provided to give hikers at least some idea of what level of effort the hike will likely entail.
 
 ## A Disclaimer About Trail Ratings
-As just mentioned about the descriptors, the rating system as a whole is **HIGHLY** subjective. How highly subjective? Well, put your hand over your head and get on your tippy toes: ***that*** highly subjective. 😃
+When left alone nature has a way of changing the landscape any way it sees fit. That constant change is changing the trail conditions in the Ministik right at this moment, both throughout the seasons of a year and over multiple years. That makes the ratings on this site only "best guesses" based on the experience of having walked the trails in the past. And of course the ratings only have meaning when compared to the ratings of other hikes on the site.
 
-Have you noticed that when nature is left alone it has a way of changing the landscape any way it sees fit? Likewise, nature is constantly changing the trail conditions in the Ministik, both throughout the seasons in one year and over multiple years. That makes the ratings on this site only "best guesses" based on the experience of having walked the trails in the past. And of course the ratings only have meaning when compared to the ratings of other hikes on the site.
-
-All that said, if you are unfamiliar with the area, the trail difficulty rating of does serve as an indicator (however fuzzy it might be) based on experiences of hiking the actual trails.
+All that said, if you are unfamiliar with the area, the trail difficulty ratings do serve as an indicator (however fuzzy they might be) based on experiences of hiking the actual trails in the past.
 
