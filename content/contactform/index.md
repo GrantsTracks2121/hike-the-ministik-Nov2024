@@ -9,7 +9,7 @@ heroStyle: "background"
 
 <section class="bg-white dark:bg-gray-900">
   <div class="px-4 mx-auto max-w-screen-md">
-      <p class="mb-8 lg:mb-8 font-light text-center text-gray-500 dark:text-gray-400 sm:text-xl">Do you have a suggestion? Did find find something you think needs to be changed? Please fill in all the details below.</p>
+      <p class="mb-8 lg:mb-8 font-light text-center text-gray-500 dark:text-gray-400 sm:text-xl">Do you have a suggestion? Did you find something you think needs to be changed? Please fill in all the details below.</p>
 
   <form
         id="HikeTheMinistik-contact-form" 
