@@ -14,7 +14,15 @@
 {{/* GSW added: this cycles through and counts the number of hikes from the given trailhead value */}}
 {{ $filteredHikes := where .Site.RegularPages $where $value }}
 {{/* GSW added: Gemini helped add sorting by diffrating property in yaml */}}
-{{ $sortedHikes := sort $filteredHikes "Params.diffrating" "asc" }}
+{{/* GSW: diffrating is stored as text, so turn it into a number first; otherwise "107" sorts before "55" */}}
+{{ $rated := slice }}
+{{ range $filteredHikes }}
+    {{ $rated = $rated | append (dict "rating" (int (.Params.diffrating | default 0)) "hike" .) }}
+{{ end }}
+{{ $sortedHikes := slice }}
+{{ range sort $rated "rating" "asc" }}
+    {{ $sortedHikes = $sortedHikes | append .hike }}
+{{ end }}
 
 {{ range $sortedHikes }}
     {{ $numberofhikes = add $numberofhikes 1 }}

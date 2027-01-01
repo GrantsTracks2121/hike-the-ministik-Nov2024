@@ -10,7 +10,15 @@
 
 {{/* GSW added: this filters and sorts the hikes by the diffrating property */}}
 {{ $filteredHikes := where .Site.RegularPages $where $value }}
-{{ $sortedHikes := sort $filteredHikes "Params.diffrating" "asc" }}
+{{/* GSW: diffrating is stored as text, so turn it into a number first; otherwise "107" sorts before "55" */}}
+{{ $rated := slice }}
+{{ range $filteredHikes }}
+    {{ $rated = $rated | append (dict "rating" (int (.Params.diffrating | default 0)) "hike" .) }}
+{{ end }}
+{{ $sortedHikes := slice }}
+{{ range sort $rated "rating" "asc" }}
+    {{ $sortedHikes = $sortedHikes | append .hike }}
+{{ end }}
 
 {{ range $sortedHikes }}
     {{ $numberofhikes = add $numberofhikes 1 }}

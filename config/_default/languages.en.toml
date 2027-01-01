@@ -1,5 +1,5 @@
-languageCode = "en"
-languageName = "English"
+locale = "en"
+label = "English"
 weight = 1 # The weight determines the order of languages when building multilingual sites.
 title = "Hike the Ministik!" # The title of the website. This will be displayed in the site header and footer.
 

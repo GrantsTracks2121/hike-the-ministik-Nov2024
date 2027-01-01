@@ -54,7 +54,7 @@ highlightCurrentMenuArea = true
 [homepage]
   layout = "custom" # valid options: page, profile, hero, card, background, custom
   homepageImage = "img/dingdongTree.jpg" # used in: hero, and card
-  showRecent = true
+  showRecent = false # Blowfish 3 adds its own recent articles section; this site does not use one
   showRecentItems = 6
   showMoreLink = true
   showMoreLinkDest = "/posts" # this tells it to look in a certain folder for more items to display when you press the "Show More" button.
@@ -63,6 +63,8 @@ highlightCurrentMenuArea = true
   layoutBackgroundBlur = true # only used when layout equals background - this blurs the background when one is scrolling for more items - helps with legibility.
 
 [article]
+  contentAlign = "start" # keep ordinary pages (such as Contact) on the left
+  layoutBackgroundBlurStyle = "classic" # keep the original fading background
   showDate = false
   showViews = false # Whether or not articles and list views are displayed. This requires firebase integrations to be enabled
   showLikes = false
@@ -95,6 +97,7 @@ highlightCurrentMenuArea = true
   showSummary = true
 
 [list]
+  layoutBackgroundBlurStyle = "classic" # keep the original fading background
   showHero = true
   heroStyle = "background" # valid options: basic, big, background, thumbAndBackground
   layoutBackgroundBlur = true # only used when heroStyle equals background or thumbAndBackground
@@ -116,6 +119,8 @@ highlightCurrentMenuArea = true
   excludedKinds = ["taxonomy", "term"]
 
 [taxonomy]
+  layoutBackgroundHeaderSpace = false # no gap above the title
+  layoutBackgroundBlurStyle = "classic" # keep the original fading background
   showTermCount = true
   showHero = true
   heroStyle = "background" # valid options: basic, big, background, thumbAndBackground
@@ -126,6 +131,8 @@ highlightCurrentMenuArea = true
   cardView = true
 
 [term]
+  layoutBackgroundHeaderSpace = false # no gap above the title
+  layoutBackgroundBlurStyle = "classic" # keep the original fading background
   showHero = true
   heroStyle = "background" # valid options: basic, big, background, thumbAndBackground
   showBreadcrumbs = false
