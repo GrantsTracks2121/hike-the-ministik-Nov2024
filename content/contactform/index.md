@@ -38,7 +38,27 @@ heroStyle: "background"
           </div>
           </br>You must click the box below to ensure your message is sent.</br>
           <div data-netlify-recaptcha="true"></div>
+          <p id="robot-warning" role="alert" hidden style="margin: 1rem 0; padding: 0.75rem 1rem; border-radius: 0.5rem; background: #b91c1c; color: white; font-weight: 600;"></p>
           <button type="submit" class="py-3 px-5 text-sm font-medium text-center text-white rounded-lg bg-primary-700 sm:w-fit hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 dark:text-white" style="color: white">Send message</button>
       </form>
   </div>
 </section>
+
+<script>
+  /* GSW: runs when "Send message" is clicked. Stops the form if the "I'm not a robot" box isn't ticked,
+     because Netlify rejects those messages and the visitor would think it had been sent. */
+  function onSubmit(event) {
+    var warning = document.getElementById("robot-warning");
+    var answer = event.target.querySelector('[name="g-recaptcha-response"]');
+    if (answer && answer.value) { warning.hidden = true; return; }
+    event.preventDefault();
+    warning.textContent = answer
+      ? "Your message has not been sent yet. Please tick the \u201CI\u2019m not a robot\u201D box above, then click Send message again."
+      : "Your message has not been sent. The \u201CI\u2019m not a robot\u201D box didn\u2019t load. Please copy your message, refresh this page and try again.";
+    warning.hidden = false;
+    warning.scrollIntoView({ block: "center" });
+    var timer = setInterval(function () {
+      if (answer && answer.value) { warning.hidden = true; clearInterval(timer); }
+    }, 500);
+  }
+</script>
