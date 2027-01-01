@@ -1,14 +1,15 @@
 {{ define "main" }}
+  {{ .Scratch.Set "scope" "single" }}{{/* lets the background blur on scroll */}}
   <article class="max-w-full">
     <header>
       {{ if .Params.showHero | default (.Site.Params.article.showHero | default false) }}
       {{ $heroStyle := .Params.heroStyle }}
       {{ if not $heroStyle }}{{ $heroStyle = .Site.Params.article.heroStyle }}{{ end }}
-      {{ $heroStyle := print "partials/hero/" $heroStyle ".html" }}
-      {{ if templates.Exists $heroStyle }}
+      {{ $heroStyle := print "hero/" $heroStyle ".html" }}
+      {{ if templates.Exists (printf "partials/%s" $heroStyle) }}
       {{ partial $heroStyle . }}
       {{ else }}
-      {{ partial "partials/hero/basic.html" . }}
+      {{ partial "hero/basic.html" . }}
       {{ end }}
       {{ end }}
 
@@ -23,7 +24,7 @@
           {{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
         </div>
 
-        {{ $authorsData := .Site.Data.authors }}
+        {{ $authorsData := hugo.Data.authors }}
         {{ $taxonomies := .Site.Taxonomies.authors }}
         {{ $baseURL := .Site.BaseURL }}
         {{ $taxonomyLink := 0 }}
@@ -105,22 +106,6 @@
             {{ partial "sharing-links.html" . }}
             {{ partial "related.html" . }}
 
-
-          {{ $translations := .AllTranslations }}
-          {{ with .File }}
-            {{ $path := .Path }}
-            {{range $translations}}
-              {{ $lang := print "."  .Lang  ".md" }}
-              {{ $path = replace $path $lang ".md" }}
-            {{end}}
-          <script>
-            var oid = "views_{{ $path }}"
-            var oid_likes = "likes_{{ $path }}"
-          </script>
-          {{ end }}
-          {{ $jsPage := resources.Get "js/page.js" }}
-          {{ $jsPage = $jsPage | resources.Minify | resources.Fingerprint "sha512" }}
-          <script type="text/javascript" src="{{ $jsPage.RelPermalink }}" integrity="{{ $jsPage.Data.Integrity }}"></script>
 
 
     </section>

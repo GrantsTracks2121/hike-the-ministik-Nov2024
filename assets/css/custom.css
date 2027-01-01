@@ -1,3 +1,5 @@
+/* GSW: the plain h1, h2, figure and img rules sit in '@layer base' so that Blowfish 3 size classes
+   (such as the logo's) can still override them, as they did in Blowfish 2. */
 
 /*  Adding this because the bird animation causing a horizontal  -- */
 /*  scroll bar. Gemini suggested; we'll if it has other consequences.  -- */
@@ -17,13 +19,17 @@ body {
   line-height: 1.00;
 }
 
+@layer base {
 h1 {
   font-family: Kalam;
   font-size: 2.5rem;
 }
+}
 
+@layer base {
 h2 {
   font-family: Kalam;
+}
 }
 
 .RockSaltedSmall {
@@ -42,6 +48,7 @@ html {
 
 /*  CSS to support make the captions in the figure tag look like my shortcode ImgRight captions----- */
 
+@layer base {
 figure {
   padding-left: 10px;
   padding-bottom: 20px;
@@ -49,6 +56,7 @@ figure {
   font-style: italic;
   font-weight: 600;
   font-size: medium;
+}
 }
 
 .hikedetailsfigure {
@@ -87,10 +95,12 @@ width: 90%;
 
 /*  CSS to support shortcode imgRight ----- */
 /*  Aug-24 changed all  box-right-30 to box-right-40 which will look better in full-width layouts ----- */
+@layer base {
 img {
 width: 100%;
 border-radius: 15px;
 margin-bottom: -10px;
+}
 }
 
 .box-right-50 {
@@ -235,9 +245,11 @@ margin-right: auto;
 margin-bottom: -25px;
 /*   margin: 0.3rem 3rem 3rem 1.2rem; */
 }
+@layer base {
 img {
   width: 100%;
   border-radius: 20px;
+}
 }
 .img-center-caption {
   font-style: italic;
@@ -840,3 +852,44 @@ Ai changed from Tailwind css to regular css - that's why all the comments. */
     margin-left: 15px;
     margin-top: -30px;
 }
+
+
+/* GSW: bg-white had no effect in this site's pages with Blowfish 2. Blowfish 3 needs the name for itself,
+   so it is switched off inside the page content only. */
+@layer utilities {
+  #main-content .bg-white {
+    background-color: revert-layer;
+  }
+}
+
+/* GSW: card photos as in Blowfish 2 (the card templates use background images) */
+.thumbnail_card {
+  aspect-ratio: auto;
+  height: 200px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* GSW: the page background is now an img, so switch off the rounded corners set for photos */
+#background-image {
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+/* GSW: header links at the Blowfish 2 size (drop-down items stay small) */
+@media (min-width: 853px) {
+  .main-menu nav > a > span,
+  .main-menu .nested-menu > div > a > span {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+/* GSW: line spacing inside the hike "Leg" cards and contact form, as in Blowfish 2 */
+#main-content .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; margin-bottom: 0; }
+#main-content .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; margin-bottom: 0; }
+#main-content .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; margin-bottom: 0; }
+
+/* GSW: no extra gap under linked pictures (the app store buttons), as in Blowfish 2 */
+.prose img.my-0 { margin-bottom: 0; }

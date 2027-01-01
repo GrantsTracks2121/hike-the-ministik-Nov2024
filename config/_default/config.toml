@@ -11,6 +11,9 @@ defaultContentLanguage = "en"
 
 enableRobotsTXT = true
 
+# Leave the HTML versions of the hike descriptions out of the site (only the GPX and PDF files are linked).
+ignoreFiles = ['/downloads/[^/]+\.html$']
+
 [pagination]
   pagerSize = 100
 
@@ -33,8 +36,9 @@ timeout = 60000
   anchor = 'Center'
 # This line below is to allow the hugo-shortcode-gallery to display exif data in lightbox
 # I found that the gallery code will only display JPG exif data, not webp exif.
-[imaging.exif]
-  includeFields = ".*"
+[imaging.meta]
+  fields = ["**"]
+
 [taxonomies]
   tag = "tags"
   category = "categories"

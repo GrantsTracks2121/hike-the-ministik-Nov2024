@@ -1,6 +1,5 @@
 ---
 title: "Start Here"
-slug: "start-here-now"
 layout: "simple"
 heroStyle: "background"
 showHero: true

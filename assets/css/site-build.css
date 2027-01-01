@@ -1,0 +1,13 @@
+/* Source for rebuilding assets/css/compiled/main.css (Blowfish 3 / Tailwind 4). Hugo does not publish this file. */
+@import "../../themes/blowfish/assets/css/main.css";
+
+/* Look for style classes in this site's own templates and pages */
+@source "../../layouts/**/*.html";
+@source "../../content/**/*.md";
+
+/* These names are in the pages but never had any effect with Blowfish 2. Leaving them out keeps the look the same. */
+@source not inline("bg-gray-{50,100,300,700}");
+@source not inline("{bg-red-500,border-gray-300,border-slate-200,divide-gray-200,shadow-slate-950/5,sm:-mt-50}");
+@source not inline("text-gray-{500,700,900}");
+@source not inline("{hover:text-gray-900,text-white,dark:text-white}");
+@source not inline("dark:{bg-gray-700,bg-gray-900,border-gray-600,placeholder-gray-400,text-gray-300,text-gray-400}");

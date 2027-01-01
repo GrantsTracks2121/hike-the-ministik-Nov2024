@@ -1,7 +1,7 @@
 # netlify.toml
 
 [build]
-  command = "hugo mod get -u && hugo --gc --minify -b $URL"
+  command = "hugo --gc --minify -b $URL"
   publish = "public"
 
 [build.environment]
@@ -10,8 +10,12 @@
   TZ = "America/Edmonton"  # Set to preferred timezone
 
 [context.production.environment]
-  HUGO_VERSION = "0.127.0"
+  HUGO_VERSION = "0.174.0"
   HUGO_ENV = "production"
 
+# Previews use their own address, so that search works there
+[context.deploy-preview]
+  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+
 [context.deploy-preview.environment]
-  HUGO_VERSION = "0.127.0"
+  HUGO_VERSION = "0.174.0"

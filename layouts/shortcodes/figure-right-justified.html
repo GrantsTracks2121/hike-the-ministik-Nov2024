@@ -2,7 +2,7 @@
   <div class="lg:w-1/2 lg:-mt-5 lg:float-right rounded-lg lg:ml-5">
     {{ $disableImageOptimization := .Site.Params.disableImageOptimization | default false }}
     {{ if .Get "default" }}
-     {{ partial "shortcodes/figure-right-justified.html" . }}
+     {{ partial "hugo-embedded/shortcodes/figure-default.html" . }}
      {{ else }}
       {{- $url := urls.Parse (.Get "src") }}
       {{- $altText := .Get "alt" }}
